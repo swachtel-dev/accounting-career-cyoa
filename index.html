@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Accounting Career Path</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #f5f5f0;
+    color: #1a1a1a;
+    line-height: 1.65;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #1a2744;
+  }
+  .intro-subtitle {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 2rem;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1a2744;
+    margin-bottom: 0.75rem;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #2e4a6e;
+    margin: 1.25rem 0 0.5rem;
+  }
+
+  p { margin-bottom: 0.75rem; }
+
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+  }
+
+  .choice-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 1.1rem 1.25rem;
+    background: white;
+    border: 2px solid #d0cfc8;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #1a1a1a;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .choice-btn:hover {
+    border-color: #2e4a6e;
+    background: #f0f2f7;
+  }
+  .choice-btn .choice-label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .choice-btn .choice-desc {
+    font-size: 0.85rem;
+    color: #666;
+  }
+
+  .info-card {
+    background: white;
+    border: 1px solid #e0ddd6;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-label { color: #555; }
+  .stat-value { font-weight: 600; color: #1a2744; }
+
+  .callout {
+    background: #faf6ee;
+    border-left: 4px solid #d4a843;
+    padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+    font-size: 0.92rem;
+  }
+  .callout-blue {
+    background: #eef2f9;
+    border-left-color: #2e4a6e;
+  }
+  .callout strong { display: block; margin-bottom: 0.25rem; }
+
+  .role-card {
+    background: white;
+    border: 1px solid #e0ddd6;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin: 0.75rem 0;
+  }
+  .role-card h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2e4a6e;
+    margin-bottom: 0.4rem;
+  }
+  .role-card p {
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+  }
+  .role-salary {
+    font-weight: 600;
+    color: #2d6a2d;
+    font-size: 0.9rem;
+  }
+  .role-tuesday {
+    font-size: 0.88rem;
+    color: #444;
+    font-style: italic;
+    background: #f9f9f6;
+    padding: 0.6rem 0.8rem;
+    border-radius: 6px;
+    margin: 0.5rem 0;
+  }
+
+  .nav-btn {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    background: #2e4a6e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 1rem;
+    margin-right: 0.5rem;
+    transition: background 0.15s;
+  }
+  .nav-btn:hover { background: #1a2744; }
+  .nav-btn.secondary {
+    background: transparent;
+    color: #2e4a6e;
+    border: 1.5px solid #2e4a6e;
+  }
+  .nav-btn.secondary:hover {
+    background: #f0f2f7;
+  }
+
+  ul { padding-left: 1.2rem; margin: 0.5rem 0 0.75rem; }
+  li { margin-bottom: 0.3rem; font-size: 0.92rem; }
+
+  .breadcrumb {
+    font-size: 0.8rem;
+    color: #999;
+    margin-bottom: 1rem;
+  }
+  .breadcrumb span { cursor: pointer; }
+  .breadcrumb span:hover { color: #2e4a6e; text-decoration: underline; }
+
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: #2e4a6e;
+    color: white;
+    border-radius: 50%;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-right: 0.5rem;
+    flex-shrink: 0;
+  }
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+  .step-item > div { flex: 1; }
+  .step-item h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1a2744;
+    margin-bottom: 0.25rem;
+  }
+  .step-item p {
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ============================================ -->
+  <!-- SCREEN: START -->
+  <!-- ============================================ -->
+  <div id="start" class="screen active">
+    <h1>Your Accounting Career Path</h1>
+    <p class="intro-subtitle">A choose-your-own-adventure through the big decisions facing accounting majors.</p>
+
+    <p>You're studying accounting. That opens more doors than you might think. But before you start building resumes and practicing interviews, it helps to understand the landscape you're stepping into.</p>
+
+    <p>This interactive guide walks you through the three big questions most accounting students face. There are no wrong answers. The goal is to understand your options clearly so you can make informed decisions, not to pick a path right now.</p>
+
+    <div class="callout">
+      <strong>How this works</strong>
+      Read each section and pick the option that interests you most. You can always come back and explore a different path. Every path leads somewhere real.
+    </div>
+
+    <h2>The First Big Question</h2>
+    <p>An accounting degree teaches you how businesses work at a fundamental level: how money flows, how decisions get measured, how organizations stay honest. Some people use that knowledge to do accounting. Others use it as a launching pad into other business roles.</p>
+
+    <div class="choices">
+      <button class="choice-btn" onclick="show('path-accounting')">
+        <span class="choice-label">I want to work in accounting</span>
+        <span class="choice-desc">Tax, audit, bookkeeping, corporate accounting, financial reporting. The work itself is what interests me.</span>
+      </button>
+      <button class="choice-btn" onclick="show('path-signal')">
+        <span class="choice-label">I want to use my degree in business more broadly</span>
+        <span class="choice-desc">Financial analysis, consulting, compliance, operations. Accounting is my foundation, not necessarily my job title.</span>
+      </button>
+      <button class="choice-btn" onclick="show('path-unsure')">
+        <span class="choice-label">I'm not sure yet</span>
+        <span class="choice-desc">I picked accounting but I'm still figuring out what I want to do with it.</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SCREEN: ACCOUNTING PATH -->
+  <!-- ============================================ -->
+  <div id="path-accounting" class="screen">
+    <div class="breadcrumb"><span onclick="show('start')">Start</span> &rsaquo; Accounting</div>
+    <h2>You Want to Do Accounting</h2>
+
+    <p>Great. Within accounting, there's one decision that shapes almost everything else: whether to pursue professional certification.</p>
+
+    <p>The two certifications most relevant to you are the <strong>CPA</strong> (Certified Public Accountant) and the <strong>CMA</strong> (Certified Management Accountant). The CPA is by far the more common and more recognized. If someone in accounting mentions "getting certified," they almost always mean the CPA.</p>
+
+    <p>You don't have to decide right now. But understanding what certification involves, and what it unlocks, will help you plan your remaining semesters.</p>
+
+    <div class="choices">
+      <button class="choice-btn" onclick="show('path-cpa')">
+        <span class="choice-label">Tell me about the CPA path</span>
+        <span class="choice-desc">What it takes, what it costs, and what it opens up.</span>
+      </button>
+      <button class="choice-btn" onclick="show('path-cma')">
+        <span class="choice-label">Tell me about the CMA path</span>
+        <span class="choice-desc">A different certification focused on corporate and management accounting.</span>
+      </button>
+      <button class="choice-btn" onclick="show('path-nocert')">
+        <span class="choice-label">What if I don't get certified?</span>
+        <span class="choice-desc">What does an accounting career look like without a CPA or CMA?</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SCREEN: CPA PATH -->
+  <!-- ============================================ -->
+  <div id="path-cpa" class="screen">
+    <div class="breadcrumb"><span onclick="show('start')">Start</span> &rsaquo; <span onclick="show('path-accounting')">Accounting</span> &rsaquo; CPA</div>
+    <h2>The CPA Path</h2>
+
+    <p>The CPA license is the gold standard in accounting. It's required for certain jobs (like signing off on audits) and preferred for many others. CPAs earn 15-25% more than non-certified accountants, and that gap widens over time.</p>
+
+    <p>But it's a significant investment. Here's what it actually takes:</p>
+
+    <div class="info-card">
+      <h3>Education: The 150-Hour Rule</h3>
+      <p>A bachelor's degree is typically 120 credit hours. Most states require <strong>150 credit hours</strong> to sit for the CPA exam. That's an extra 30 credits, which usually means one of:</p>
+      <ul>
+        <li>A fifth year of undergraduate courses</li>
+        <li>A master's degree (MAcc, MBA, etc.)</li>
+        <li>A combined bachelor's/master's program</li>
+      </ul>
+      <div class="callout">
+        <strong>New in 2024-2026</strong>
+        A growing number of states (24+ and counting) now allow an alternative: 120 credit hours plus 2 years of supervised work experience instead of the full 150. Check your state's current rules.
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>The Exam</h3>
+      <p>The CPA exam has <strong>four sections</strong>. You must pass all four.</p>
+
+      <p><strong>Three core sections (everyone takes these):</strong></p>
+      <div class="stat-row"><span class="stat-label">FAR (Financial Accounting & Reporting)</span><span class="stat-value">43% pass rate</span></div>
+      <div class="stat-row"><span class="stat-label">AUD (Auditing & Attestation)</span><span class="stat-value">50% pass rate</span></div>
+      <div class="stat-row"><span class="stat-label">REG (Taxation & Regulation)</span><span class="stat-value">64% pass rate</span></div>
+
+      <p style="margin-top:0.75rem;"><strong>One discipline section (you choose one):</strong></p>
+      <div class="stat-row"><span class="stat-label">BAR (Business Analysis & Reporting)</span><span class="stat-value"></span></div>
+      <div class="stat-row"><span class="stat-label">ISC (Information Systems & Controls)</span><span class="stat-value"></span></div>
+      <div class="stat-row"><span class="stat-label">TCP (Tax Compliance & Planning)</span><span class="stat-value">78% pass rate</span></div>
+
+      <p style="margin-top:0.75rem;">Each section is 4 hours. Passing score is 75 out of 99 (scaled). The overall pass rate hovers just above 50%, which means roughly half of test-takers fail at least one section on their first try.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Time and Money</h3>
+      <div class="stat-row"><span class="stat-label">Study time</span><span class="stat-value">300-400 hours total</span></div>
+      <div class="stat-row"><span class="stat-label">Typical prep timeline</span><span class="stat-value">4-6 months</span></div>
+      <div class="stat-row"><span class="stat-label">Exam fees (all 4 sections)</span><span class="stat-value">$1,200-$2,200</span></div>
+      <div class="stat-row"><span class="stat-label">Review course (Becker, Surgent, etc.)</span><span class="stat-value">$1,300-$5,000</span></div>
+      <div class="stat-row"><span class="stat-label">Total investment</span><span class="stat-value">$2,500-$7,000+</span></div>
+      <p style="margin-top:0.5rem; font-size:0.88rem; color:#666;">Many employers reimburse exam costs and provide study time. This is a standard recruiting incentive, even at smaller firms.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Experience Requirement</h3>
+      <p>After passing the exam, most states require <strong>1 year of supervised work experience</strong> under a licensed CPA (about 1,600-2,000 hours). Only then do you receive your actual license.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>What the CPA Unlocks</h3>
+      <p>Some roles <em>require</em> a CPA. Others prefer it. And for some it doesn't matter much.</p>
+      <div class="stat-row"><span class="stat-label"><strong>Requires CPA:</strong> Signing audit opinions, certain government roles</span><span class="stat-value"></span></div>
+      <div class="stat-row"><span class="stat-label"><strong>Strongly prefers:</strong> Public accounting firms (audit, tax), controller, CFO</span><span class="stat-value"></span></div>
+      <div class="stat-row"><span class="stat-label"><strong>Helps but not required:</strong> Corporate accounting, FP&A, advisory</span><span class="stat-value"></span></div>
+      <div class="stat-row"><span class="stat-label"><strong>Doesn't matter much:</strong> Bookkeeping, payroll, AP/AR</span><span class="stat-value"></span></div>
+
+      <h3>Salary Comparison</h3>
+      <div class="stat-row"><span class="stat-label">Entry-level CPA</span><span class="stat-value">$80,000-$111,000</span></div>
+      <div class="stat-row"><span class="stat-label">Entry-level non-CPA accountant</span><span class="stat-value">$50,000-$69,000</span></div>
+      <div class="stat-row"><span class="stat-label">Mid-career premium</span><span class="stat-value">15-25% higher</span></div>
+      <div class="stat-row"><span class="stat-label">Senior-level premium</span><span class="stat-value">35-40% higher</span></div>
+    </div>
+
+    <div class="callout">
+      <strong>The honest version</strong>
+      The CPA is a real investment: extra coursework, months of intense studying, thousands of dollars, and an exam that half of test-takers fail on their first try. But it's also one of the clearest ROI calculations in any profession. If you plan to stay in accounting long-term, the math almost always works out.
+    </div>
+
+    <div class="choices">
+      <button class="choice-btn" onclick="show('path-howcpa')">
+        <span class="choice-label">How would I actually get my CPA?</span>
+        <span class="choice-desc">Practical steps for students at smaller schools. Where do the extra credits come from? Will employers help?</span>
+      </button>
+    </div>
+
+    <button class="nav-btn secondary" onclick="show('path-accounting')">Back to choices</button>
+    <button class="nav-btn secondary" onclick="show('path-nocert')">What if I don't get certified?</button>
+    <button class="nav-btn secondary" onclick="show('path-cma')">Tell me about the CMA instead</button>
+    <button class="nav-btn" onclick="show('start')">Start over</button>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SCREEN: HOW TO GET YOUR CPA -->
+  <!-- ============================================ -->
+  <div id="path-howcpa" class="screen">
+    <div class="breadcrumb"><span onclick="show('start')">Start</span> &rsaquo; <span onclick="show('path-accounting')">Accounting</span> &rsaquo; <span onclick="show('path-cpa')">CPA</span> &rsaquo; How to Get It</div>
+    <h2>How Would I Actually Get My CPA?</h2>
+
+    <p>If you're at a smaller school that doesn't offer a five-year accounting track or a master's in accounting, you might be wondering: how do people actually do this? The short answer is that there are several well-worn paths, and none of them require transferring to a big university.</p>
+
+    <div class="info-card">
+      <h3>The Credit Gap: Where Do the Extra 30 Hours Come From?</h3>
+      <p>Your bachelor's degree is 120 credits. Most states want 150. Here's how people actually close that gap:</p>
+
+      <div class="step-item">
+        <span class="step-num">1</span>
+        <div>
+          <h4>Community college courses (most affordable)</h4>
+          <p>At $150-$300 per credit hour, this is the cheapest route. The courses don't have to be advanced accounting. Business law, Excel, QuickBooks, economics, and even general electives count in most states. Many are available online. You can take them while working.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <span class="step-num">2</span>
+        <div>
+          <h4>Purpose-built online programs (fastest)</h4>
+          <p>Programs like <strong>CPA Credits</strong> (through Upper Iowa University) exist specifically for people who need 30 more hours and nothing else. Fully online, self-paced, and designed to be completed in a few months. Becker CPA Review has a direct partnership with this program.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <span class="step-num">3</span>
+        <div>
+          <h4>Online graduate certificates or master's</h4>
+          <p>If you want a credential on your resume along with the credits, schools like <strong>SNHU</strong> and <strong>WGU</strong> offer online programs designed for CPA candidates. These take longer and cost more, but you graduate with a master's degree or graduate certificate.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <span class="step-num">4</span>
+        <div>
+          <h4>The new 120-credit alternative (check your state)</h4>
+          <p>Over 24 states now allow you to skip the extra 30 credits entirely if you complete <strong>2 years of supervised work experience</strong> instead. This means you can graduate with your bachelor's, start working, and qualify for the CPA license through experience rather than extra coursework. This option is new and expanding rapidly.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>Will My Employer Help Pay for This?</h3>
+      <p>Almost certainly, if you work at an accounting firm of any size. CPA sponsorship is one of the most common recruiting incentives in the profession.</p>
+
+      <h3>What firms typically cover:</h3>
+      <div class="stat-row"><span class="stat-label">Review course (Becker, Surgent, etc.)</span><span class="stat-value">Paid by employer</span></div>
+      <div class="stat-row"><span class="stat-label">Exam fees ($1,200-$2,200)</span><span class="stat-value">Reimbursed</span></div>
+      <div class="stat-row"><span class="stat-label">Passing bonus</span><span class="stat-value">$1,000-$5,000</span></div>
+      <div class="stat-row"><span class="stat-label">Study time off</span><span class="stat-value">Varies (see below)</span></div>
+
+      <p style="margin-top:0.75rem;"><strong>Big firms</strong> (Deloitte, PwC, EY, KPMG, Grant Thornton, RSM, BDO, CLA) offer the most structured packages: they pay for Becker directly, reimburse all exam fees, give you paid study time, and pay $2,000-$5,000 bonuses when you pass. Some tie CPA completion to promotions.</p>
+
+      <p><strong>Regional and local firms</strong> are less structured but still supportive. Most cover the review course and exam fees. Study time is usually negotiated informally rather than through a formal program. Passing bonuses are smaller ($1,000-$2,000) or absent, but the core financial support is there.</p>
+
+      <p><strong>Corporate employers</strong> (companies with accounting departments) sometimes offer tuition reimbursement that can cover extra credits and exam prep, though it's less automatic than at accounting firms.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>The Realistic Timeline</h3>
+      <p>Here's what the CPA path typically looks like for someone at a smaller school:</p>
+
+      <div class="step-item">
+        <span class="step-num">1</span>
+        <div>
+          <h4>Junior or senior year</h4>
+          <p>Talk to your accounting professors. They know the CPA path and can help you map your transcript against your state's requirements. Start identifying which credits you need.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <span class="step-num">2</span>
+        <div>
+          <h4>Senior year or right after graduation</h4>
+          <p>Get hired at a firm or company. Many states let you start taking CPA exam sections at 120 credits, even before you reach 150. Don't wait.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <span class="step-num">3</span>
+        <div>
+          <h4>First 1-2 years of work</h4>
+          <p>Complete the extra credits (community college or online, nights and weekends) while working and studying for exam sections. Your employer likely covers the review course and fees.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <span class="step-num">4</span>
+        <div>
+          <h4>Year 2-3</h4>
+          <p>Finish all four exam sections, complete your supervised experience hours, and apply for your license. You're a CPA.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Your first step if you're interested</strong>
+      Talk to your accounting professors. Even at small schools, they've helped students through this process before. They can tell you which courses at your school count, which community colleges or online programs former students have used, and connect you with alumni who've been through it. You can also check your state's specific requirements at <strong>nasba.org</strong>.
+    </div>
+
+    <button class="nav-btn secondary" onclick="show('path-cpa')">Back to CPA overview</button>
+    <button class="nav-btn secondary" onclick="show('path-nocert')">What about skipping the CPA?</button>
+    <button class="nav-btn" onclick="show('start')">Start over</button>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SCREEN: CMA PATH -->
+  <!-- ============================================ -->
+  <div id="path-cma" class="screen">
+    <div class="breadcrumb"><span onclick="show('start')">Start</span> &rsaquo; <span onclick="show('path-accounting')">Accounting</span> &rsaquo; CMA</div>
+    <h2>The CMA Path</h2>
+
+    <p>The CMA (Certified Management Accountant) is less well-known than the CPA but increasingly valued in corporate settings. While the CPA focuses on <em>external</em> reporting (auditing, tax, compliance), the CMA focuses on <em>internal</em> decision-making: budgeting, forecasting, cost analysis, and strategic planning.</p>
+
+    <div class="info-card">
+      <h3>What It Takes</h3>
+      <div class="stat-row"><span class="stat-label">Education</span><span class="stat-value">Bachelor's degree (120 credits is fine)</span></div>
+      <div class="stat-row"><span class="stat-label">Exam</span><span class="stat-value">2 parts (not 4 like the CPA)</span></div>
+      <div class="stat-row"><span class="stat-label">Experience</span><span class="stat-value">2 years in management accounting</span></div>
+      <div class="stat-row"><span class="stat-label">Cost</span><span class="stat-value">Lower than CPA overall</span></div>
+    </div>
+
+    <div class="info-card">
+      <h3>Where CMAs Work</h3>
+      <p>CMAs typically work <em>inside</em> companies rather than at accounting firms:</p>
+
+      <div class="role-tuesday">A typical day: You're at a manufacturing company. The morning is spent reviewing last month's production costs, identifying a line item that's 12% over budget. After lunch, you sit in a meeting with the operations VP, walking through your analysis of why costs spiked and recommending two options to bring them down. You spend the afternoon building a forecast for next quarter. You're home by 5:30.</div>
+
+      <ul>
+        <li>Cost accountant or cost analyst</li>
+        <li>Budget analyst or financial planner</li>
+        <li>Corporate controller</li>
+        <li>Management accountant</li>
+        <li>FP&A (Financial Planning & Analysis)</li>
+      </ul>
+      <p><strong>Average CMA salary: ~$104,000/year</strong>, about 21% higher than non-certified accountants in similar roles.</p>
+    </div>
+
+    <div class="callout">
+      <strong>CPA vs. CMA: which one?</strong>
+      If you want to work at an accounting firm (audit, tax, advisory), the CPA is the credential. If you want to work inside a company doing budgeting, forecasting, and strategic analysis, the CMA may be a better fit. The CMA is also more accessible: no extra credit hours beyond your bachelor's, fewer exam sections, and lower total cost. Some people get both.
+    </div>
+
+    <button class="nav-btn secondary" onclick="show('path-accounting')">Back to choices</button>
+    <button class="nav-btn secondary" onclick="show('path-cpa')">Tell me about the CPA</button>
+    <button class="nav-btn secondary" onclick="show('path-nocert')">What about no certification?</button>
+    <button class="nav-btn" onclick="show('start')">Start over</button>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SCREEN: NO CERTIFICATION -->
+  <!-- ============================================ -->
+  <div id="path-nocert" class="screen">
+    <div class="breadcrumb"><span onclick="show('start')">Start</span> &rsaquo; <span onclick="show('path-accounting')">Accounting</span> &rsaquo; No Certification</div>
+    <h2>Accounting Without Certification</h2>
+
+    <p>Most accounting majors do not become CPAs. That's not a failure. It's a choice. Many accounting jobs don't require certification, and they offer stable, solid careers with clear advancement paths.</p>
+
+    <p>Here's what the landscape looks like:</p>
+
+    <div class="role-card">
+      <h4>Staff Accountant</h4>
+      <p>The most common entry point for accounting graduates. You're responsible for maintaining the general ledger, reconciling accounts, preparing journal entries, and helping close the books at month-end and year-end.</p>
+      <div class="role-tuesday">A typical Tuesday: You arrive at 8:30 and start reconciling three bank accounts against your company's records. Mid-morning, you post journal entries for the previous day's transactions. After lunch, your manager asks you to track down a $4,200 discrepancy in accounts receivable. You find it (a payment was applied to the wrong invoice), fix it, and document the correction. You leave at 5. During month-end close (the last week of each month), the pace picks up: longer hours, more pressure to get everything balanced. The rest of the month is steady and predictable.</div>
+      <p class="role-salary">Entry salary: $50,000-$69,000</p>
+      <p style="font-size:0.85rem; color:#666;">Growth path: Senior Accountant &rarr; Accounting Manager &rarr; Controller (CPA may be preferred at Controller level)</p>
+      <p style="font-size:0.85rem; color:#666;"><strong>Values fit:</strong> High stability and predictable hours (outside month-end). Moderate pay with steady growth. Limited travel. Work-life balance is generally good.</p>
+    </div>
+
+    <div class="role-card">
+      <h4>Bookkeeper</h4>
+      <p>You manage the day-to-day financial records for a business: recording transactions, sending invoices, tracking what's owed and what's been paid, and reconciling bank statements. Many bookkeepers work for small businesses or run their own practice serving several clients.</p>
+      <div class="role-tuesday">A typical Tuesday: You log into QuickBooks for three different clients. For the first, you enter last week's receipts and categorize expenses. For the second, you send out five overdue invoices and follow up on two that are 60 days past due with a polite email. For the third, you reconcile last month's credit card statement. In the afternoon, a new client calls asking for help setting up their books from scratch. You work from home and set your own hours.</div>
+      <p class="role-salary">Entry salary: $44,000-$58,000</p>
+      <p style="font-size:0.85rem; color:#666;">Full charge bookkeeper (experienced, managing all finances for a small business): ~$82,000</p>
+      <p style="font-size:0.85rem; color:#666;"><strong>Values fit:</strong> High autonomy, especially if self-employed. Excellent work-life balance and location flexibility. Lower pay ceiling than most other accounting roles. Strong fit if you value independence over advancement.</p>
+    </div>
+
+    <div class="role-card">
+      <h4>Tax Preparer (Non-CPA)</h4>
+      <p>You prepare individual and small business tax returns. The work is heavily seasonal (January through April is intense; summer is slow). Some tax preparers work year-round at firms; others treat it as supplemental income during tax season.</p>
+      <div class="role-tuesday">A typical Tuesday in February: You have four client appointments today. Each one brings a folder of W-2s, 1099s, and receipts. You enter their data into tax software, ask clarifying questions ("Did you sell any investments this year?"), and explain their refund or balance due. Between appointments, you review returns you prepared yesterday for accuracy. You're working 50-hour weeks right now, but by May you'll be down to 30. In summer, you might not work at all.</div>
+      <p class="role-salary">Entry salary: $37,000-$64,000</p>
+      <p style="font-size:0.85rem; color:#666;">Enrolled Agent (EA) certification is an option here. Less intensive than CPA, specific to tax.</p>
+      <p style="font-size:0.85rem; color:#666;"><strong>Values fit:</strong> Extreme seasonality. If you thrive on intense bursts followed by long breaks, this works. Not great if you need consistent year-round income. Direct client interaction. Lower entry pay, but experienced preparers can earn well in private practice.</p>
+    </div>
+
+    <div class="role-card">
+      <h4>Accounts Payable / Receivable Specialist</h4>
+      <p>You manage what the company owes (AP) or what's owed to the company (AR). AP means processing vendor invoices, verifying purchase orders, and making sure bills get paid on time. AR means sending invoices to customers, tracking payments, and following up on overdue accounts.</p>
+      <div class="role-tuesday">A typical Tuesday: You process 40-50 vendor invoices, matching each one against the original purchase order and receiving report. Three don't match (wrong amounts), so you email the vendors for corrected invoices. You schedule a batch of payments for Friday's check run. In the afternoon, your manager asks you to pull a report on outstanding payables over 90 days. Consistent 8-to-5 hours, very little variation week to week.</div>
+      <p class="role-salary">Entry salary: $49,000-$58,000</p>
+      <p style="font-size:0.85rem; color:#666;"><strong>Values fit:</strong> Extremely predictable. Clear processes, low ambiguity, minimal overtime. A good starting point that leads naturally into broader accounting roles. Not intellectually demanding long-term, but very stable.</p>
+    </div>
+
+    <div class="role-card">
+      <h4>Payroll Specialist</h4>
+      <p>You process payroll for employees: calculating hours, applying tax withholdings, managing benefits deductions, handling direct deposits, and ensuring compliance with federal and state employment regulations. Higher pay than other specialist roles because mistakes have legal consequences.</p>
+      <div class="role-tuesday">A typical Tuesday (payroll week): You're running payroll for 300 employees. You verify timesheets from department managers, apply overtime calculations, process three new hires and a termination, and calculate the correct tax withholdings for an employee who just moved to a new state. One employee's direct deposit bounced last pay period; you investigate and fix the routing number. You triple-check the numbers before submitting because an error means people don't get paid correctly.</div>
+      <p class="role-salary">Entry salary: $54,000-$66,000</p>
+      <p style="font-size:0.85rem; color:#666;"><strong>Values fit:</strong> High responsibility, detail-oriented. Predictable hours but very high-stakes during payroll runs. Good stability and decent pay. Requires someone comfortable with regulations and precision. Low travel, steady demand.</p>
+    </div>
+
+    <div class="callout">
+      <strong>The trade-off</strong>
+      Non-certified accounting roles tend to have lower starting salaries and a lower ceiling than CPA-track roles. But they also require less upfront investment (no extra year of school, no exam prep, no exam fees). For many people, the stability and work-life balance of these roles is exactly what they want. You graduate, get hired, and start building your career immediately.
+    </div>
+
+    <button class="nav-btn secondary" onclick="show('path-accounting')">Back to choices</button>
+    <button class="nav-btn secondary" onclick="show('path-cpa')">What if I did get the CPA?</button>
+    <button class="nav-btn" onclick="show('start')">Start over</button>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SCREEN: BUSINESS SIGNAL PATH -->
+  <!-- ============================================ -->
+  <div id="path-signal" class="screen">
+    <div class="breadcrumb"><span onclick="show('start')">Start</span> &rsaquo; Business Signal</div>
+    <h2>Accounting as a Business Launchpad</h2>
+
+    <p>An accounting degree tells employers you understand how businesses work at a fundamental level. Many accounting majors use that signal to move into roles where the job title doesn't say "accountant" but the skills are directly relevant.</p>
+
+    <p>These roles often pay more than traditional accounting positions but may require additional skills or credentials beyond your degree.</p>
+
+    <div class="role-card">
+      <h4>Financial Analyst</h4>
+      <p>You model financial performance, forecast scenarios, and analyze investments to support strategic decisions. Your accounting background gives you an edge in understanding the numbers behind the models.</p>
+      <div class="role-tuesday">A typical Tuesday: Your company is considering acquiring a smaller competitor. You spend the morning building a financial model in Excel, projecting what the combined company's revenue and costs would look like over five years. After lunch, you present three scenarios to the VP of Finance: optimistic, base case, and pessimistic. She pushes back on your revenue assumptions, so you revise the model. The work is analytical and creative. Hours are generally 45-50 per week, more during deal cycles.</div>
+      <p class="role-salary">Entry: $62,000-$78,000 &nbsp;|&nbsp; Mid-career: $85,000-$110,000</p>
+      <p style="font-size:0.85rem; color:#666;">CFA (Chartered Financial Analyst) certification adds a significant premium. Accounting coursework covers much of the prerequisite knowledge.</p>
+      <p style="font-size:0.85rem; color:#666;"><strong>Values fit:</strong> High intellectual stimulation and variety. Good pay with strong advancement. Moderate hours. Less predictable than pure accounting roles. Requires comfort with ambiguity and presenting to senior people.</p>
+    </div>
+
+    <div class="role-card">
+      <h4>Management Consultant</h4>
+      <p>You advise organizations on operations, strategy, and efficiency. Accounting skills (cost analysis, P&L understanding, financial modeling) are core consulting competencies.</p>
+      <div class="role-tuesday">A typical Tuesday: You're on-site at a client's office, three hours from home. Morning is spent interviewing the client's supply chain director, trying to understand why their shipping costs jumped 30%. You take notes, then spend the afternoon analyzing their expense data in Excel, looking for patterns. At 6 PM, you join a team call to discuss findings. You order room service and review slides for tomorrow's client presentation. This has been your life Monday through Thursday for the past two months. Friday you fly home.</div>
+      <p class="role-salary">Entry: ~$84,000 (base) &nbsp;|&nbsp; With MBA: $190,000+</p>
+      <p style="font-size:0.85rem; color:#666;">Consulting is highly competitive. An MBA or relevant experience significantly boosts entry. Accounting + MBA is a strong combination.</p>
+      <p style="font-size:0.85rem; color:#666;"><strong>Values fit:</strong> Highest pay and advancement potential, but the worst work-life balance on this list. Heavy travel. Intellectually intense and constantly changing. Not a 9-to-5. Best for people who value challenge and earning power over predictability and stability.</p>
+    </div>
+
+    <div class="role-card">
+      <h4>Compliance Officer</h4>
+      <p>You ensure organizations follow regulations: internal controls, risk management, audit coordination. Natural fit for accounting majors, especially those with audit coursework.</p>
+      <div class="role-tuesday">A typical Tuesday: You spend the morning reviewing a new SEC regulation that affects how your company reports executive compensation. You write a summary memo for the legal team explaining what needs to change. After lunch, you meet with the IT department about access controls on the financial reporting system; three employees who left the company still have active login credentials, and you flag it for immediate action. The work is steady, detail-oriented, and important. Most of the time you're at your desk, occasionally in meetings.</div>
+      <p class="role-salary">Entry: $62,000 &nbsp;|&nbsp; Mid-career: $84,000-$121,000</p>
+      <p style="font-size:0.85rem; color:#666;">Chief Compliance Officer: $172,000-$234,000. Growing field as regulations increase.</p>
+      <p style="font-size:0.85rem; color:#666;"><strong>Values fit:</strong> High stability and strong ethics/social impact alignment. Predictable hours. Good pay that grows significantly with experience. Less creative than some roles but very important work. Growing demand means high job security.</p>
+    </div>
+
+    <div class="role-card">
+      <h4>Operations / Supply Chain Analyst</h4>
+      <p>You optimize processes, manage costs, and forecast demand. Cost accounting and variance analysis translate directly into this work.</p>
+      <div class="role-tuesday">A typical Tuesday: A shipment of components from a supplier in Vietnam is delayed by two weeks. You calculate the cost impact on three different production lines, identify which customer orders are at risk, and propose two alternatives: expedited air freight (expensive) or shifting production schedules (disruptive but cheaper). You present both options with dollar figures to the operations director. The afternoon is spent updating the demand forecast for Q3. Fast-paced, varied, and tied to real-world logistics.</div>
+      <p class="role-salary">Entry: $64,000 &nbsp;|&nbsp; Mid-career: $105,000-$107,000</p>
+      <p style="font-size:0.85rem; color:#666;">Projected job growth of 19% through 2033, well above average.</p>
+      <p style="font-size:0.85rem; color:#666;"><strong>Values fit:</strong> High intellectual stimulation and problem-solving variety. Tangible real-world impact. Good pay. Can involve some travel depending on the company. Fast-paced environments may mean occasional long hours during supply disruptions.</p>
+    </div>
+
+    <div class="callout callout-blue">
+      <strong>The accounting advantage</strong>
+      In each of these roles, you're competing against business, finance, and economics majors. Your edge is that you understand the actual mechanics of how money gets recorded, reported, and audited. That's not something a general business degree teaches at the same depth.
+    </div>
+
+    <button class="nav-btn secondary" onclick="show('start')">Start over</button>
+    <button class="nav-btn secondary" onclick="show('path-accounting')">Actually, tell me about accounting roles</button>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SCREEN: UNSURE -->
+  <!-- ============================================ -->
+  <div id="path-unsure" class="screen">
+    <div class="breadcrumb"><span onclick="show('start')">Start</span> &rsaquo; Not Sure</div>
+    <h2>Not Sure Yet? That's Normal.</h2>
+
+    <p>Most students in your position don't have a clear career target. You picked accounting because it seemed practical, or because someone recommended it, or because you're good with numbers. All valid reasons. You don't need to have it figured out in Unit 5 of a 14-unit course.</p>
+
+    <p>Here's what might help: explore all three paths in this guide and notice your reactions. Not what you think you <em>should</em> feel. What you actually feel.</p>
+
+    <div class="callout">
+      <strong>Three things to pay attention to</strong>
+      <ul style="margin-top:0.5rem;">
+        <li><strong>Energy:</strong> Which "typical Tuesday" descriptions made you lean in? Which made you skim?</li>
+        <li><strong>Resistance:</strong> Was there a path you dismissed quickly? Why?</li>
+        <li><strong>Surprise:</strong> Did any role or salary range surprise you?</li>
+      </ul>
+      <p style="margin-top:0.5rem;">Your gut reactions are data. They don't commit you to anything, but they're worth noticing.</p>
+    </div>
+
+    <p>Explore the paths below. You can always come back to this page.</p>
+
+    <div class="choices">
+      <button class="choice-btn" onclick="show('path-accounting')">
+        <span class="choice-label">Explore accounting roles</span>
+        <span class="choice-desc">CPA path, CMA, and non-certified roles</span>
+      </button>
+      <button class="choice-btn" onclick="show('path-signal')">
+        <span class="choice-label">Explore business-adjacent roles</span>
+        <span class="choice-desc">Financial analyst, consultant, compliance, operations</span>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
