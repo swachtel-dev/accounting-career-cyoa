@@ -181,13 +181,28 @@
   ul { padding-left: 1.2rem; margin: 0.5rem 0 0.75rem; }
   li { margin-bottom: 0.3rem; font-size: 0.92rem; }
 
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .skip-link { position: absolute; top: -40px; left: 0; background: #2e4a6e; color: white; padding: 8px 16px; z-index: 100; font-size: 0.9rem; text-decoration: none; }
+  .skip-link:focus { top: 0; }
+
+  :focus-visible { outline: 2px solid #2e4a6e; outline-offset: 2px; }
+
   .breadcrumb {
     font-size: 0.8rem;
-    color: #999;
+    color: #666;
     margin-bottom: 1rem;
   }
-  .breadcrumb span { cursor: pointer; }
-  .breadcrumb span:hover { color: #2e4a6e; text-decoration: underline; }
+  .breadcrumb button {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .breadcrumb button:hover { color: #2e4a6e; }
 
   .step-num {
     display: inline-flex;
@@ -223,7 +238,8 @@
 </head>
 <body>
 
-<div class="container">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<main id="main-content" class="container">
 
   <!-- ============================================ -->
   <!-- SCREEN: START -->
@@ -264,7 +280,7 @@
   <!-- SCREEN: ACCOUNTING PATH -->
   <!-- ============================================ -->
   <div id="path-accounting" class="screen">
-    <div class="breadcrumb"><span onclick="show('start')">Start</span> &rsaquo; Accounting</div>
+    <div class="breadcrumb"><button onclick="show('start')">Start</button> &rsaquo; Accounting</div>
     <h2>You Want to Do Accounting</h2>
 
     <p>Great. Within accounting, there's one decision that shapes almost everything else: whether to pursue professional certification.</p>
@@ -293,7 +309,7 @@
   <!-- SCREEN: CPA PATH -->
   <!-- ============================================ -->
   <div id="path-cpa" class="screen">
-    <div class="breadcrumb"><span onclick="show('start')">Start</span> &rsaquo; <span onclick="show('path-accounting')">Accounting</span> &rsaquo; CPA</div>
+    <div class="breadcrumb"><button onclick="show('start')">Start</button> &rsaquo; <button onclick="show('path-accounting')">Accounting</button> &rsaquo; CPA</div>
     <h2>The CPA Path</h2>
 
     <p>The CPA license is the gold standard in accounting. It's required for certain jobs (like signing off on audits) and preferred for many others. CPAs earn 15-25% more than non-certified accountants, and that gap widens over time.</p>
@@ -383,7 +399,7 @@
   <!-- SCREEN: HOW TO GET YOUR CPA -->
   <!-- ============================================ -->
   <div id="path-howcpa" class="screen">
-    <div class="breadcrumb"><span onclick="show('start')">Start</span> &rsaquo; <span onclick="show('path-accounting')">Accounting</span> &rsaquo; <span onclick="show('path-cpa')">CPA</span> &rsaquo; How to Get It</div>
+    <div class="breadcrumb"><button onclick="show('start')">Start</button> &rsaquo; <button onclick="show('path-accounting')">Accounting</button> &rsaquo; <button onclick="show('path-cpa')">CPA</button> &rsaquo; How to Get It</div>
     <h2>How Would I Actually Get My CPA?</h2>
 
     <p>If you're at a smaller school that doesn't offer a five-year accounting track or a master's in accounting, you might be wondering: how do people actually do this? The short answer is that there are several well-worn paths, and none of them require transferring to a big university.</p>
@@ -493,7 +509,7 @@
   <!-- SCREEN: CMA PATH -->
   <!-- ============================================ -->
   <div id="path-cma" class="screen">
-    <div class="breadcrumb"><span onclick="show('start')">Start</span> &rsaquo; <span onclick="show('path-accounting')">Accounting</span> &rsaquo; CMA</div>
+    <div class="breadcrumb"><button onclick="show('start')">Start</button> &rsaquo; <button onclick="show('path-accounting')">Accounting</button> &rsaquo; CMA</div>
     <h2>The CMA Path</h2>
 
     <p>The CMA (Certified Management Accountant) is less well-known than the CPA but increasingly valued in corporate settings. While the CPA focuses on <em>external</em> reporting (auditing, tax, compliance), the CMA focuses on <em>internal</em> decision-making: budgeting, forecasting, cost analysis, and strategic planning.</p>
@@ -537,7 +553,7 @@
   <!-- SCREEN: NO CERTIFICATION -->
   <!-- ============================================ -->
   <div id="path-nocert" class="screen">
-    <div class="breadcrumb"><span onclick="show('start')">Start</span> &rsaquo; <span onclick="show('path-accounting')">Accounting</span> &rsaquo; No Certification</div>
+    <div class="breadcrumb"><button onclick="show('start')">Start</button> &rsaquo; <button onclick="show('path-accounting')">Accounting</button> &rsaquo; No Certification</div>
     <h2>Accounting Without Certification</h2>
 
     <p>Most accounting majors do not become CPAs. That's not a failure. It's a choice. Many accounting jobs don't require certification, and they offer stable, solid careers with clear advancement paths.</p>
@@ -601,7 +617,7 @@
   <!-- SCREEN: BUSINESS SIGNAL PATH -->
   <!-- ============================================ -->
   <div id="path-signal" class="screen">
-    <div class="breadcrumb"><span onclick="show('start')">Start</span> &rsaquo; Business Signal</div>
+    <div class="breadcrumb"><button onclick="show('start')">Start</button> &rsaquo; Business Signal</div>
     <h2>Accounting as a Business Launchpad</h2>
 
     <p>An accounting degree tells employers you understand how businesses work at a fundamental level. Many accounting majors use that signal to move into roles where the job title doesn't say "accountant" but the skills are directly relevant.</p>
@@ -657,7 +673,7 @@
   <!-- SCREEN: UNSURE -->
   <!-- ============================================ -->
   <div id="path-unsure" class="screen">
-    <div class="breadcrumb"><span onclick="show('start')">Start</span> &rsaquo; Not Sure</div>
+    <div class="breadcrumb"><button onclick="show('start')">Start</button> &rsaquo; Not Sure</div>
     <h2>Not Sure Yet? That's Normal.</h2>
 
     <p>Most students in your position don't have a clear career target. You picked accounting because it seemed practical, or because someone recommended it, or because you're good with numbers. All valid reasons. You don't need to have it figured out in Unit 5 of a 14-unit course.</p>
@@ -688,13 +704,16 @@
     </div>
   </div>
 
-</div>
+</main>
 
 <script>
   function show(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
+    var screen = document.getElementById(id);
+    screen.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    var heading = screen.querySelector('h1, h2');
+    if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus(); }
   }
 </script>
 
